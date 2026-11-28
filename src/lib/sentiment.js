@@ -35,7 +35,7 @@ export function predict(model, text) {
   let z = model.intercept;
   if (norm > 0) {
     for (const [t, v] of Object.entries(values)) {
-      z += (v / norm) * model.vocab[t][1]; // weight of the word
+      z += (v / norm) * model.vocab[t][1]; 
     }
   }
 

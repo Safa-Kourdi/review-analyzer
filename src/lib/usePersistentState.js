@@ -18,7 +18,6 @@ export default function usePersistentState(key, initialValue) {
         localStorage.setItem(key, JSON.stringify(value));
       }
     } catch {
-      // storage is full or unavailable
     }
   }, [key, value]);
 

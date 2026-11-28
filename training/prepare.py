@@ -4,15 +4,14 @@ import pandas as pd
 df = pd.read_csv("reviews.csv", encoding="utf-8-sig")
 df = df[["rating", "review"]].dropna()
 
-# 1 = positive (4 and 5 stars), 0 = negative (1 and 2 stars)
 df["label"] = (df["rating"] >= 4).astype(int)
 
 
 def clean(text):
-    text = re.sub(r"[\u064B-\u0652\u0640]", "", text)   # diacritics + tatweel
-    text = re.sub(r"[أإآ]", "ا", text)                  # unify alef
-    text = text.replace("ى", "ي")                       # unify ya
-    text = re.sub(r"[^\u0621-\u064A\s]", " ", text)     # keep Arabic letters only
+    text = re.sub(r"[\u064B-\u0652\u0640]", "", text)   
+    text = re.sub(r"[أإآ]", "ا", text)                  
+    text = text.replace("ى", "ي")                       
+    text = re.sub(r"[^\u0621-\u064A\s]", " ", text)     
     text = re.sub(r"\s+", " ", text).strip()
     return text
 

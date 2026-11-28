@@ -7,7 +7,7 @@ import pandas as pd
 
 URL = "https://raw.githubusercontent.com/elnagara/HARD-Arabic-Dataset/master/data/balanced-reviews.zip"
 ZIP_PATH = "balanced-reviews.zip"
-EXPECTED = 8508677  # الحجم الكامل بالـ bytes
+EXPECTED = 8508677  
 
 if os.path.exists(ZIP_PATH) and os.path.getsize(ZIP_PATH) > EXPECTED:
     os.remove(ZIP_PATH)

@@ -17,6 +17,7 @@ import SentimentSatisfiedAltIcon from "@mui/icons-material/SentimentSatisfiedAlt
 import SentimentVeryDissatisfiedIcon from "@mui/icons-material/SentimentVeryDissatisfied";
 import SentimentNeutralIcon from "@mui/icons-material/SentimentNeutral";
 import { analyze, cleanText } from "../lib/sentiment";
+import usePersistentState from "../lib/usePersistentState";
 
 const VERDICTS = {
   positive: {
@@ -98,11 +99,27 @@ export default function AnalyzePage({ model, error }) {
   const [text, setText] = useState("");
   const [analyzedText, setAnalyzedText] = useState("");
   const [result, setResult] = useState(null);
+  const [, setHistory] = usePersistentState("history", []);
 
   const run = (value) => {
     if (!model || !value.trim()) return;
+    const r = analyze(model, value);
     setAnalyzedText(value);
-    setResult(analyze(model, value));
+    setResult(r);
+
+    if (r.knownCount > 0) {
+      const entry = {
+        id: Date.now(),
+        text: value.trim(),
+        p: r.p,
+        verdict: r.verdict,
+        date: new Date().toISOString(),
+      };
+      setHistory((prev) => {
+        if (prev[0]?.text === entry.text) return prev;
+        return [entry, ...prev].slice(0, 100);
+      });
+    }
   };
 
   const handleChange = (value) => {
@@ -125,7 +142,6 @@ export default function AnalyzePage({ model, error }) {
     const pct = (result.verdict === "positive" ? result.p : 1 - result.p) * 100;
     return `ثقة النموذج في هذه النتيجة: ${pct > 99 ? "أكثر من 99" : Math.round(pct)}%`;
   };
-
   return (
     <Box>
       <Box
@@ -259,6 +275,7 @@ export default function AnalyzePage({ model, error }) {
                     </Typography>
                   </Box>
                 </Box>
+
                 <Box sx={{ mt: 3 }}>
                   <Box
                     sx={{
